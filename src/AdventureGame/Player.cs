@@ -26,6 +26,20 @@ public class Player
 
     private readonly List<Item> _inventory = new List<Item>();
 
+    private readonly List<Room> _exploredRooms = new List<Room>();
+
+    public IReadOnlyList<Room> ExploredRooms => _exploredRooms.AsReadOnly();
+
+    public void MarkExplored(Room room)
+    {
+        ArgumentNullException.ThrowIfNull(room);
+
+        if (!_exploredRooms.Contains(room))
+        {
+            _exploredRooms.Add(room);
+        }
+    }
+
     public IReadOnlyList<Item> Inventory => _inventory.AsReadOnly();
 
     public bool Carries(Item item)

@@ -47,6 +47,7 @@ Commands are case-insensitive.
 | `OPEN <object>` | Open a door or the treasure chest |
 | `INTERACT <object>` | Interact with an object such as the Lever |
 | `INVENTORY` | List carried items |
+| `MAP` | Bonus: show the rooms you have seen with light, their exits, and door states (`*` marks your room) |
 | `QUIT` | End the game |
 
 ## Dungeon Map

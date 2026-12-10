@@ -76,14 +76,16 @@ public class Program
             new InventoryCommand(),
             new UseCommand(),
             new OpenCommand(),
-            new InteractCommand()
+            new InteractCommand(),
+            new MapCommand()
         };
 
         Console.WriteLine("Adventure Game — Treasure and Victory");
         Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
             $"{DROP} <item name>, {USE} <item name> [ON <target>], {OPEN} <object name>, " +
-            $"{INTERACT} <object name>, {INVENTORY}, {QUIT}.");
+            $"{INTERACT} <object name>, {INVENTORY}, {MAP}, {QUIT}.");
         Program.ShowRoom(player);
+        RecordExploration(player);
 
         while (true)
         {
@@ -93,8 +95,8 @@ public class Program
             if (normalized.Length == 0)
             {
                 Console.WriteLine($"Enter {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
-                    $"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
-                    $"{INTERACT} <object name>, {INVENTORY}, or {QUIT}.");
+                    $"{DROP} <item name>, {USE} <item name> [ON <target>], {OPEN} <object name>, " +
+                    $"{INTERACT} <object name>, {INVENTORY}, {MAP}, or {QUIT}.");
                 continue;
             }
 
@@ -119,8 +121,8 @@ public class Program
             if (selected is null)
             {
                 Console.WriteLine($"Unknown command. Use {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
-                    $"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
-                    $"{INTERACT} <object name>, {INVENTORY}, or {QUIT}.");
+                    $"{DROP} <item name>, {USE} <item name> [ON <target>], {OPEN} <object name>, " +
+                    $"{INTERACT} <object name>, {INVENTORY}, {MAP}, or {QUIT}.");
                 continue;
             }
 
@@ -150,6 +152,7 @@ public class Program
             if (!interrupted)
             {
                 selected.Execute(player, target);
+                RecordExploration(player);
             }
 
             if (player.IsDefeated)
@@ -176,6 +179,15 @@ public class Program
         }
 
         return null;
+    }
+
+    // A room appears on the MAP only after the player has seen it with light.
+    public static void RecordExploration(Player player)
+    {
+        if (HasLight(player))
+        {
+            player.MarkExplored(player.CurrentRoom);
+        }
     }
 
     public static string NormalizeInput(string? input)

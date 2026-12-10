@@ -42,3 +42,9 @@ All source files are in `src/AdventureGame/`. All test files are in `tests/Adven
 | AGB-NFR-004 | DONE | Fixed dungeon in `Program.Main`; walkthrough in `README.MD` | Repeatable play paths cover the Baseline Demonstration Scenario. |
 | AGB-NFR-005 | DONE | `AdventureGame.sln`, `.csproj` files; build and run steps in `README.MD` | |
 | AGB-NFR-006 | DONE | `DescribeInterruptedAttempt` in each command class; `GrueCommandTests.InterruptedCommands_KeepTheirNarrationAndSkipNormalEffects` | |
+
+## Bonus
+
+| Requirement | Status | Evidence (Component, Artifact, Source File) | Notes |
+|---|---|---|---|
+| Capstone Bonus 1 - Dungeon Map Feature (`MAP`) | DONE | `MapCommand.cs` (implements `ICommand`); `Player.MarkExplored`, `Player.ExploredRooms` (`Player.cs`); `Program.RecordExploration` (`Program.cs`) | Lists only rooms seen with light, so darkness never reveals a room. Unseen neighbors show as "(unexplored)". `MAP` in unlit darkness is a well-formed action and triggers the Grue (AGB-FR-006). |
