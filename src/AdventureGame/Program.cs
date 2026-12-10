@@ -16,6 +16,11 @@ public class Program
         entrance.Connect(EAST, gallery);
         gallery.Connect(NORTH, archive);
 
+        Room guardRoom = new Room("Guard Room", "A cramped guard post with an empty weapon rack.");
+        entrance.Connect(NORTH, guardRoom);
+        Door woodenDoor = new Door("Wooden Door");
+        entrance.AttachDoor(NORTH, woodenDoor);
+
         Room storage = new Room("Storage", "A small storeroom with stacked wooden crates.");
         gallery.Connect(EAST, storage);
 
@@ -76,7 +81,7 @@ public class Program
 
         Console.WriteLine("Adventure Game — Treasure and Victory");
         Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
-            $"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
+            $"{DROP} <item name>, {USE} <item name> [ON <target>], {OPEN} <object name>, " +
             $"{INTERACT} <object name>, {INVENTORY}, {QUIT}.");
         Program.ShowRoom(player);
 
